@@ -3,9 +3,9 @@ import { useRef, useState } from "react";
 export interface Project {
   name: string;
   description: string;
-  technologies: string[];
-  prototypeUrl: string | null; // null = coming soon
-  /** Visual accent color for the placeholder — keeps cards visually distinct */
+  status: "LIVE" | "UNDER CONSTRUCTION";
+  url: string;
+  /** Visual accent color for the card */
   accentHue?: number;
   /** Optional index number to drive layout variation */
   index?: number;
@@ -26,12 +26,8 @@ export function ProjectCard({ project, position = 0 }: ProjectCardProps) {
   const [hovered, setHovered] = useState(false);
   const [hoverCoords, setHoverCoords] = useState({ x: 0, y: 0 });
 
-  const isClickable = project.prototypeUrl !== null;
-
   const handleClick = () => {
-    if (isClickable) {
-      window.open(project.prototypeUrl!, "_blank", "noopener,noreferrer");
-    }
+    window.open(project.url, "_blank", "noopener,noreferrer");
   };
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
@@ -58,16 +54,12 @@ export function ProjectCard({ project, position = 0 }: ProjectCardProps) {
   return (
     <article
       ref={cardRef}
-      className={`project-card ${isVariant ? "is-variant" : ""} ${hovered ? "is-hovered" : ""} ${!isClickable ? "is-coming-soon" : ""}`}
-      role={isClickable ? "button" : "article"}
-      tabIndex={isClickable ? 0 : undefined}
-      aria-label={
-        isClickable
-          ? `${project.name} — view prototype`
-          : `${project.name} — coming soon`
-      }
+      className={`project-card ${isVariant ? "is-variant" : ""} ${hovered ? "is-hovered" : ""} ${project.status === "UNDER CONSTRUCTION" ? "is-coming-soon" : ""}`}
+      role="button"
+      tabIndex={0}
+      aria-label={`${project.name} — ${project.status}. Open project in a new tab.`}
       onClick={handleClick}
-      onKeyDown={isClickable ? handleKeyDown : undefined}
+      onKeyDown={handleKeyDown}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       onMouseMove={handleMouseMove}
@@ -90,10 +82,6 @@ export function ProjectCard({ project, position = 0 }: ProjectCardProps) {
           <div className="pv-grid" />
           {/* Scanline overlay on hover */}
           <div className="pv-scanline" />
-          {/* Centered project initial */}
-          <div className="pv-monogram">{project.name.charAt(0)}</div>
-          {/* Small label */}
-          <div className="pv-tag">VISUAL / PENDING</div>
         </div>
         {/* Corner brackets for game UI feel */}
         <div className="card-corner card-corner-tl" />
@@ -109,8 +97,8 @@ export function ProjectCard({ project, position = 0 }: ProjectCardProps) {
           <p className="project-index">
             {String((position ?? 0) + 1).padStart(2, "0")}
           </p>
-          <p className={`project-cta ${isClickable ? "" : "is-hidden"}`} aria-hidden={!isClickable}>
-            {isClickable ? "VIEW PROTOTYPE →" : "COMING SOON"}
+          <p className={`project-cta project-status ${project.status === "UNDER CONSTRUCTION" ? "is-under-construction" : "is-live"}`}>
+            {project.status}
           </p>
         </div>
 
@@ -120,21 +108,6 @@ export function ProjectCard({ project, position = 0 }: ProjectCardProps) {
         {/* Description */}
         <p className="project-description">{project.description}</p>
 
-        {/* Tech tags */}
-        <ul className="project-tags" aria-label="Technologies">
-          {project.technologies.map((tech) => (
-            <li key={tech} className="project-tag">
-              {tech}
-            </li>
-          ))}
-        </ul>
-
-        {/* Coming-soon label — visible only when no URL */}
-        {!isClickable && (
-          <p className="project-soon-label" aria-live="polite">
-            PROTOTYPE COMING SOON
-          </p>
-        )}
       </div>
     </article>
   );

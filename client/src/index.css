@@ -1933,6 +1933,16 @@ a { color: inherit; text-decoration: none; }
   opacity: 0;
 }
 
+.project-status {
+  opacity: 1;
+  color: #5dfc96;
+  text-align: right;
+}
+
+.project-status.is-under-construction {
+  color: #ffd166;
+}
+
 /* Show CTA on hover */
 .project-card.is-hovered .project-cta { opacity: 1; color: var(--pink); }
 
@@ -2594,10 +2604,11 @@ a { color: inherit; text-decoration: none; }
   padding: 16px 14px;
   width: 100%;
   max-width: 255px;
-  min-height: 290px;
+  min-height: 340px;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
   transform-style: preserve-3d;
   transition: box-shadow 0.25s ease, border-color 0.25s ease;
 }
@@ -2610,49 +2621,117 @@ a { color: inherit; text-decoration: none; }
     0 0 30px rgba(0, 240, 255, 0.6);
 }
 
-/* Doodled Notes Beside Stickers */
-.sticker-doodle-note {
-  position: absolute;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
+.hobby-card-name {
+  display: block;
+  width: 100%;
+  padding-top: 12px;
+  border-top: 1px solid rgba(0, 240, 255, 0.35);
+  color: #fdfbf7;
   font-family: "Press Start 2P", monospace;
-  font-size: 0.44rem;
-  letter-spacing: 0.04em;
-  text-shadow: 0 0 8px currentColor;
-  pointer-events: none;
-  z-index: 12;
-  white-space: nowrap;
+  font-size: clamp(0.66rem, 1.1vw, 0.82rem);
+  font-weight: 700;
+  line-height: 1.6;
+  letter-spacing: 0.06em;
+  text-align: center;
+  text-shadow: 0 0 8px rgba(0, 240, 255, 0.55);
 }
 
-.doodle-heart {
-  font-size: 0.65rem;
-  margin-top: 2px;
+.sticker-swimming-diecut {
+  border-color: #5dfc96;
 }
 
-.note-book {
-  left: -28px;
-  bottom: 24px;
-  color: #ff80ab;
+.swimming-illustration-wrap {
+  position: relative;
+  width: 180px;
+  height: 200px;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
 }
 
-.note-tennis {
-  right: -24px;
-  top: 30px;
-  color: #ff80ab;
+.swim-sun {
+  position: absolute;
+  top: 22px;
+  right: 28px;
+  width: 30px;
+  height: 30px;
+  border: 3px solid #ffd166;
+  background: rgba(255, 209, 102, 0.14);
+  box-shadow: 0 0 14px rgba(255, 209, 102, 0.55);
 }
 
-.note-pottery {
-  right: -22px;
-  top: 32px;
-  color: #5dfc96;
+.swimmer {
+  position: absolute;
+  top: 55px;
+  left: 50px;
+  width: 82px;
+  height: 58px;
+  transform: rotate(-10deg);
 }
 
-.note-german {
-  right: -32px;
-  top: 28px;
-  color: #ff80ab;
+.swimmer-head {
+  position: absolute;
+  top: 2px;
+  right: 3px;
+  width: 22px;
+  height: 22px;
+  border: 3px solid #fdfbf7;
+  border-radius: 50%;
+  background: #ff2e88;
+  box-shadow: 0 0 10px rgba(255, 46, 136, 0.7);
+}
+
+.swimmer-body {
+  position: absolute;
+  top: 24px;
+  left: 22px;
+  width: 52px;
+  height: 12px;
+  background: #5dfc96;
+  box-shadow: 0 0 10px rgba(93, 252, 150, 0.65);
+  transform: skewX(-25deg);
+}
+
+.swimmer-arm {
+  position: absolute;
+  top: 6px;
+  left: 14px;
+  width: 48px;
+  height: 7px;
+  background: #00f0ff;
+  transform: rotate(-35deg);
+  transform-origin: right center;
+  box-shadow: 0 0 8px rgba(0, 240, 255, 0.65);
+}
+
+.pool-lane {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  height: 5px;
+  background: repeating-linear-gradient(90deg, #ff2e88 0 14px, #140b28 14px 24px);
+  opacity: 0.9;
+}
+
+.lane-one { bottom: 40px; }
+.lane-two { bottom: 18px; background: repeating-linear-gradient(90deg, #5dfc96 0 14px, #140b28 14px 24px); }
+
+.pool-wave {
+  position: absolute;
+  left: 24px;
+  width: 34px;
+  height: 8px;
+  border-top: 3px solid #00f0ff;
+  border-radius: 50%;
+}
+
+.wave-one { top: 126px; }
+.wave-two { top: 142px; left: 108px; border-color: #5dfc96; }
+
+.sticker-german-diecut .hobby-card-name {
+  font-size: clamp(0.55rem, 0.9vw, 0.7rem);
 }
 
 /* STICKER 1: BOOK (ANXIOUS PEOPLE) */

@@ -371,15 +371,8 @@ export default function HobbiesSection({ onNavClick }: HobbiesSectionProps) {
               </div>
               <div className="book-gold-ribbon" />
             </div>
+            <span className="hobby-card-name">READING</span>
           </motion.div>
-
-          {/* Doodled Note on the side */}
-          <div className="sticker-doodle-note note-book">
-            <span>Good books</span>
-            <span>=</span>
-            <span>Happy me</span>
-            <span className="doodle-heart">♡</span>
-          </div>
         </div>
 
         {/* STICKER 2: TENNIS — Two Rackets & Bouncing Ball */}
@@ -429,22 +422,15 @@ export default function HobbiesSection({ onNavClick }: HobbiesSectionProps) {
                 </div>
               </div>
             </div>
+            <span className="hobby-card-name">TENNIS</span>
           </motion.div>
-
-          {/* Doodled Note on the side */}
-          <div className="sticker-doodle-note note-tennis">
-            <span>Tennis</span>
-            <span>=</span>
-            <span>Therapy</span>
-            <span className="doodle-heart">♡</span>
-          </div>
         </div>
 
-        {/* STICKER 3: POTTERY — Vase, Ceramic Bowl, Jars & Sponge Collection */}
-        <div className="sticker-group-item group-pottery">
+        {/* STICKER 3: SWIMMING — Pixel swimmer and pool waves */}
+        <div className="sticker-group-item group-swimming">
           <motion.div
-            className={`pixel-sticker-diecut sticker-pottery-diecut ${
-              hoveredSticker === "pottery" ? "is-hovered" : ""
+            className={`pixel-sticker-diecut sticker-swimming-diecut ${
+              hoveredSticker === "swimming" ? "is-hovered" : ""
             }`}
             custom={0.65}
             variants={stickerVariants}
@@ -456,50 +442,23 @@ export default function HobbiesSection({ onNavClick }: HobbiesSectionProps) {
               rotate: -3,
               transition: { duration: 0.2 },
             }}
-            onMouseEnter={() => setHoveredSticker("pottery")}
+            onMouseEnter={() => setHoveredSticker("swimming")}
             onMouseLeave={() => setHoveredSticker(null)}
           >
-            <div className="pottery-illustration-wrap">
-              {/* Large Earthenware Vase */}
-              <div className="pottery-vase-terracotta">
-                <div className="vase-lip" />
-                <div className="vase-belly">
-                  <span className="vase-painted-leaf">🌿</span>
-                </div>
+            <div className="swimming-illustration-wrap" aria-hidden="true">
+              <div className="swim-sun" />
+              <div className="swimmer">
+                <span className="swimmer-head" />
+                <span className="swimmer-body" />
+                <span className="swimmer-arm" />
               </div>
-
-              {/* Front Ceramic Bowl */}
-              <div className="pottery-glazed-bowl">
-                <div className="bowl-rim" />
-                <div className="bowl-body" />
-              </div>
-
-              {/* Tool Jar with Brushes/Tools */}
-              <div className="pottery-tool-jar">
-                <div className="tools-protruding">
-                  <span className="tool-stem brush-1" />
-                  <span className="tool-stem brush-2" />
-                  <span className="tool-stem brush-3" />
-                </div>
-                <div className="jar-body" />
-              </div>
-
-              {/* Mini Clay Pot & Yellow Sponge */}
-              <div className="pottery-small-jar" />
-              <div className="pottery-sponge-yellow">
-                <span className="sponge-pore" />
-                <span className="sponge-pore" />
-              </div>
+              <div className="pool-lane lane-one" />
+              <div className="pool-lane lane-two" />
+              <div className="pool-wave wave-one" />
+              <div className="pool-wave wave-two" />
             </div>
+            <span className="hobby-card-name">SWIMMING</span>
           </motion.div>
-
-          {/* Doodled Note on the side */}
-          <div className="sticker-doodle-note note-pottery">
-            <span>Pottery</span>
-            <span>=</span>
-            <span>Peace</span>
-            <span className="doodle-heart">♡</span>
-          </div>
         </div>
 
         {/* STICKER 4: GERMAN — Goethe-Zertifikat A2 + Deutsch Book */}
@@ -549,18 +508,8 @@ export default function HobbiesSection({ onNavClick }: HobbiesSectionProps) {
                 <div className="deutsch-pages-edge" />
               </div>
             </div>
+            <span className="hobby-card-name">LEARNING GERMAN</span>
           </motion.div>
-
-          {/* Doodled Note on the side */}
-          <div className="sticker-doodle-note note-german">
-            <span>Eine</span>
-            <span>neue</span>
-            <span>Sprache</span>
-            <span>=</span>
-            <span>Neue</span>
-            <span>Welt</span>
-            <span className="doodle-heart">♡</span>
-          </div>
         </div>
       </div>
 

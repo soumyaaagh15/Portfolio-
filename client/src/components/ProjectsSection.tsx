@@ -16,43 +16,30 @@ import { ProjectCard, type Project } from "@/components/ProjectCard";
 //  PROTOTYPE URL CONFIGURATION
 //  Replace the null values below with your actual prototype URLs.
 // ─────────────────────────────────────────────────────────────────
-const KHATA_PROTOTYPE_URL: string | null = null;              // e.g. "https://your-khata-prototype.com"
-const AI_CODE_REVIEW_PROTOTYPE_URL: string | null = null;     // e.g. "https://your-ai-code-review.com"
-const DOCUMENT_READER_PROTOTYPE_URL: string | null = null;    // e.g. "https://your-document-reader.com"
-const HEALTHCARE_ASSISTANT_PROTOTYPE_URL: string | null = null; // e.g. "https://your-healthcare-assistant.com"
-
 const projects: Project[] = [
   {
-    name: "KHATA",
+    name: "Planley",
     description:
-      "Voice-first digital bookkeeping designed around the everyday needs of small businesses.",
-    technologies: ["React", "Vite", "PWA", "OCR", "Voice"],
-    prototypeUrl: KHATA_PROTOTYPE_URL,
-    accentHue: 330,
-  },
-  {
-    name: "AI CODE REVIEW",
-    description:
-      "An AI-assisted code review experience designed to help developers understand what their code could improve.",
-    technologies: ["React", "AI", "APIs", "JavaScript"],
-    prototypeUrl: AI_CODE_REVIEW_PROTOTYPE_URL,
+      "A student-focused personal finance platform for expense tracking, budgeting, and gamified savings.",
+    status: "LIVE",
+    url: "https://planley.soumyaghosh1508.workers.dev/",
     accentHue: 260,
   },
   {
-    name: "DOCUMENT READER",
+    name: "Sashtya",
     description:
-      "Turning documents into structured, readable information using OCR and AI-assisted processing.",
-    technologies: ["OCR", "AI", "APIs", "React"],
-    prototypeUrl: DOCUMENT_READER_PROTOTYPE_URL,
-    accentHue: 185,
+      "A conversational healthcare experience designed around accessibility, voice interaction, and simpler access to healthcare information.",
+    status: "LIVE",
+    url: "https://sashtya.soumyaghosh1508.workers.dev/",
+    accentHue: 150,
   },
   {
-    name: "HEALTHCARE ASSISTANT",
+    name: "Khata",
     description:
-      "A conversational healthcare experience designed around accessibility, voice interaction and simpler access to healthcare information.",
-    technologies: ["React", "Supabase", "APIs", "AI", "OCR"],
-    prototypeUrl: HEALTHCARE_ASSISTANT_PROTOTYPE_URL,
-    accentHue: 150,
+      "Voice-first digital bookkeeping designed around the everyday needs of small businesses.",
+    status: "UNDER CONSTRUCTION",
+    url: "https://github.com/soumyaaagh15/Khata",
+    accentHue: 330,
   },
 ];
 
