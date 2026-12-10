@@ -170,14 +170,14 @@ export default function ContactSection() {
             className="contact-pill-item pill-phone"
             role="button"
             tabIndex={0}
-            onClick={() => handleCopy("phone", "+91 99380 43538")}
+            onClick={() => handleCopy("phone", "+91 98180 85703")}
             title="Click to copy phone number"
           >
             <div className="pill-icon-wrap icon-phone">
               <span>📞</span>
             </div>
             <span className="pill-text-value">
-              {copiedKey === "phone" ? "COPIED! ✓" : "+91 99380 43538"}
+              {copiedKey === "phone" ? "COPIED! ✓" : "+91 98180 85703"}
             </span>
           </div>
 
@@ -211,14 +211,14 @@ export default function ContactSection() {
 
           {/* 4. Email Pill */}
           <a
-            href="mailto:soumya.ghosh@gmail.com"
+            href="mailto:soumyaghosh1508@gmail.com"
             className="contact-pill-item pill-email"
             title="Send an Email"
           >
             <div className="pill-icon-wrap icon-email">
               <span>✉️</span>
             </div>
-            <span className="pill-text-value">soumya.ghosh@gmail.com</span>
+            <span className="pill-text-value">soumyaghosh1508@gmail.com</span>
           </a>
         </div>
       </motion.div>
